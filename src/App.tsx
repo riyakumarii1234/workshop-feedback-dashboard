@@ -109,19 +109,34 @@ function Certificate() {
   return (
     <>
     <h2 style={{ textAlign: 'center' }}>Thank You! Your feedback has been submitted.</h2>
-    <div style={{ maxWidth: 750, margin: '30px auto', fontFamily: 'Georgia, serif', textAlign: 'center', padding: 40, border: '8px double #b8860b', borderRadius: 16, backgroundColor: '#fffdf5', boxShadow: '0 0 20px rgba(0,0,0,0.15)' }}>
-     
-      <h1 style={{ color: 'black' }}>Certificate of Participation</h1>
-      <p>This is to certify that</p>
-      <h2 style={{ color: 'black' }}>{data.name}</h2>
-      <p>has successfully participated in <b>{data.workshop}</b></p>
-      <p>Date: {data.date} | College: {data.college}</p>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 40, paddingTop: 10 }}><p style={{ borderTop: '1px solid #333', paddingTop: 5 }}>Organizer Signature</p><p style={{ borderTop: '1px solid #333', paddingTop: 5 }}>Principal Signature</p></div>
-      <button style={btn} onClick={download}>Download PDF Certificate</button>
-      <br /><br />
-      <p style={{ color: 'green' }}>Email / WhatsApp: pdf download in demo mode.</p>
-      <Link to="/">go to home</Link>
-    </div>
+    <div style={{
+maxWidth: 750,
+margin: '30px auto',
+fontFamily: 'Georgia, serif',
+textAlign: 'center',
+background: 'white',
+border: '3px solid #C9A227',
+outline: '1px solid #C9A227',
+outlineOffset: '8px',
+padding: '40px 30px'
+}}>
+<p style={{color:'#0F2A5C',fontWeight:'bold',letterSpacing:'2px',fontSize:12}}>WORKSHOP FEEDBACK SYSTEM</p>
+<h1 style={{color:'#0F2A5C',fontSize:42,margin:'10px 0'}}>CERTIFICATE</h1>
+<p style={{color:'#888',letterSpacing:'4px'}}>OF PARTICIPATION</p>
+<hr style={{width:80,border:'1px solid #C9A227'}} />
+<p>This is to certify that</p>
+<h2 style={{color:'#0F2A5C',fontSize:34,fontStyle:'italic'}}>{data.name}</h2>
+<p>has successfully participated in <b>{data.workshop}</b></p>
+<p>Date: {data.date} | College: {data.college}</p>
+<div style={{display:'flex',justifyContent:'space-between',marginTop:40,padding:'0 40px'}}>
+<p>___________<br/>Organizer</p>
+<p>___________<br/>Principal</p>
+</div>
+<button style={btn} onClick={download}>Download PDF Certificate</button>
+<br /><br />
+<p style={{color:'green'}}>Email / WhatsApp: pdf download in demo mode.</p>
+<Link to="/">go to home</Link>
+</div>
     </>
   )
 }
