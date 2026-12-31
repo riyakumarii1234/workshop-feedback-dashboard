@@ -98,14 +98,78 @@ function StudentForm() {
 function Certificate() {
   const data = JSON.parse(localStorage.getItem('lastCert') || '{}')
   const download = () => {
-    const doc = new jsPDF({ orientation: 'landscape' })
-    doc.setFontSize(28); doc.text('Certificate of Participation', 70, 40)
-    doc.setFontSize(16); doc.text('This is to certify that', 110, 70)
-    doc.setFontSize(24); doc.text(data.name || 'Student', 110, 90)
-    doc.setFontSize(16); doc.text(`has successfully participated in ${data.workshop || 'Workshop'}`, 70, 110)
-    doc.text(`on ${data.date || ''} | College: ${data.college || ''}`, 70, 130)
-    doc.save(`${data.name}-certificate.pdf`)
-  }
+const doc = new jsPDF({
+orientation: 'landscape',
+unit: 'mm',
+format: 'a4'
+});
+const W = 297;
+const H = 210;
+doc.setDrawColor(201,162,39);
+doc.setLineWidth(2);
+doc.rect(6,6,W-12,H-12);
+doc.setLineWidth(0.5);
+doc.rect(10,10,W-20,H-20);
+    doc.setFont('helvetica','bold');
+doc.setFontSize(9);
+doc.setTextColor(15,42,92);
+doc.text(
+'WORKSHOP FEEDBACK SYSTEM',
+W/2,24,{align:'center'}
+);
+doc.setFont('times','bold');
+doc.setFontSize(42);
+doc.setTextColor(15,42,92);
+doc.text(
+'CERTIFICATE',
+W/2,48,{align:'center'}
+);
+doc.setFont('helvetica','normal');
+doc.setFontSize(12);
+doc.setTextColor(120,120,120);
+doc.text(
+'OF PARTICIPATION',
+W/2,56,{align:'center'}
+);
+    doc.setFont('times','bolditalic');
+doc.setFontSize(34);
+doc.setTextColor(15,42,92);
+doc.text(
+data.name || 'Student',
+W/2,88,{align:'center'}
+);
+doc.setFont('helvetica','normal');
+doc.setFontSize(12);
+doc.setTextColor(60,60,60);
+doc.text(
+'has successfully participated in',
+W/2,102,{align:'center'}
+);
+doc.setFont('helvetica','bold');
+doc.setFontSize(16);
+doc.setTextColor(201,162,39);
+doc.text(
+data.workshop || 'Workshop',
+W/2,113,{align:'center'}
+);
+doc.setFontSize(11);
+doc.setTextColor(80,80,80);
+doc.text(
+`${data.date || ''} | ${data.college || ''}`,
+W/2,124,{align:'center'}
+);
+doc.setFont('helvetica','bold');
+doc.setFontSize(10);
+doc.setTextColor(15,42,92);
+doc.text('___________',45,165);
+doc.text('___________',W-45,165,
+{align:'center'});
+doc.setFontSize(9);
+doc.text('Organizer',45,172);
+doc.text('Principal',W-45,172,
+{align:'center'});
+doc.save(`${data.name}-certificate.pdf`);
+};
   return (
     <>
     <h2 style={{ textAlign: 'center' }}>Thank You! Your feedback has been submitted.</h2>
